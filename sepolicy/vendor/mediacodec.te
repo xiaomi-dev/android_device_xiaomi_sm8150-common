@@ -1,0 +1,3 @@
+# The QC2 codec HAL reads its own log-level prop (vendor.qc2.log.msg)
+# set from cepheus vendor.prop; shell setprop is selinux-denied here.
+get_prop(mediacodec, vendor_qc2_prop);
