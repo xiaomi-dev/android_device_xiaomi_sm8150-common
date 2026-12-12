@@ -65,3 +65,7 @@ vendor.qc2.log.msg                                                              
 persist.sys.thermal.config                                                                          u:object_r:vendor_thermal_normal_prop:s0
 sys.thermal.                                                                                        u:object_r:vendor_thermal_normal_prop:s0
 vendor.sys.thermal.                                                                                 u:object_r:vendor_thermal_normal_prop:s0
+
+# NXP HAL verbose trace gate (init sets from vendor.prop; HAL/app read it)
+persist.nfc.vendor_debug_enabled                                                                   u:object_r:vendor_nfc_debug_prop:s0
+nfc.nxp_log_level_                                                                                 u:object_r:vendor_nfc_debug_prop:s0

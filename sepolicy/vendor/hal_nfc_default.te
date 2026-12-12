@@ -1,3 +1,8 @@
 # Data file accesses.
 allow hal_nfc_default vendor_nfc_vendor_data_file:dir create_dir_perms;
 allow hal_nfc_default vendor_nfc_vendor_data_file:file create_file_perms;
+
+# Read the verbose-trace gate and per-module log levels.
+get_prop(hal_nfc_default, vendor_nfc_debug_prop);
+get_prop(nfc, vendor_nfc_debug_prop);
+get_prop(shell, vendor_nfc_debug_prop);
