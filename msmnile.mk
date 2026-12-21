@@ -81,6 +81,12 @@ PRODUCT_PACKAGES += \
     otapreopt_script
 endif
 
+# Accessories
+ifeq ($(TARGET_IS_TABLET),true)
+PRODUCT_PACKAGES += \
+    vendor.lineage.accessories-service.xiaomi-sm8150
+endif
+
 # Audio
 PRODUCT_PACKAGES += \
     android.hardware.audio@6.0-impl \
@@ -135,10 +141,6 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service_64
 
-# Configstore
-PRODUCT_PACKAGES += \
-    disable_configstore
-
 # Consumer IR
 ifeq ($(TARGET_HAS_IR),true)
 PRODUCT_PACKAGES += \
@@ -169,10 +171,6 @@ PRODUCT_PACKAGES += \
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
-
-# fastbootd
-PRODUCT_PACKAGES += \
-    fastbootd
 
 # Fingerprint
 ifneq ($(TARGET_IS_TABLET),true)
@@ -224,19 +222,29 @@ PRODUCT_PACKAGES += \
     uinput-fpc.idc \
     uinput-goodix.idc
 
+# ION
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
 # IPACM
 PRODUCT_PACKAGES += \
     ipacm \
     IPACM_cfg.xml
 
 # Kernel
-PRODUCT_ENABLE_UFFD_GC := true
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
+
+# KeyHandler
+PRODUCT_PACKAGES += \
+    KeyHandler
 
 # Lights
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage
+
+# LiveDisplay
+PRODUCT_PACKAGES += \
+    vendor.lineage.livedisplay-service.sysfs
 
 # Media configs
 PRODUCT_PACKAGES += \
@@ -261,7 +269,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     CarrierConfigOverlayCommon \
     FrameworkResOverlayCommon \
-    LineageDialerOverlayCommon \
     LineageSDKOverlayCommon \
     LineageSettingsOverlayCommon \
     SettingsOverlayCommon \
@@ -290,7 +297,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
-    hardware/google/pixel \
+    hardware/google/pixel/power-libperfmgr \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client
 
